@@ -3,6 +3,7 @@
 		"name": "drawer-menu",
 		"slug": "drawer-menu",
 		"version": "1.0.0",
+		"sdkVersion": "55.0.0",
 		"orientation": "portrait",
 		"icon": "./assets/icon.png",
 		"splash": {
@@ -11,7 +12,10 @@
 			"backgroundColor": "#ffffff"
 		},
 		"updates": {
-			"fallbackToCacheTimeout": 0
+			"url": "https://u.expo.dev/your-project-id"
+		},
+		"runtimeVersion": {
+			"policy": "appVersion"
 		},
 		"assetBundlePatterns": ["**/*"],
 		"ios": {
@@ -25,6 +29,7 @@
 		},
 		"web": {
 			"favicon": "./assets/favicon.png"
-		}
+		},
+		"newArchEnabled": true
 	}
 }
