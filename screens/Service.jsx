@@ -1,11 +1,29 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
+import { useDrawerProgress } from '@react-navigation/drawer';
 import { Entypo } from '@expo/vector-icons';
 
-function Services({ drawerAnimationStyle, navigation }) {
+/**
+ * Service screen
+ *
+ * Migration notes (SDK 48 → 55):
+ * - Same changes as Landing.jsx — see that file for full details.
+ * - Removed 'drawerAnimationStyle' prop in favour of useDrawerProgress().
+ */
+function Services({ navigation }) {
+	// SharedValue<number>: 0 = drawer closed, 1 = drawer fully open
+	const progress = useDrawerProgress();
+
+	const animatedStyle = useAnimatedStyle(() => ({
+		borderRadius: interpolate(progress.value, [0, 1], [0, 26]),
+		transform: [
+			{ scale: interpolate(progress.value, [0, 1], [1, 0.8]) },
+		],
+	}));
+
 	return (
-		<Animated.View style={[styles.Container, drawerAnimationStyle]}>
+		<Animated.View style={[styles.Container, animatedStyle]}>
 			<TouchableOpacity
 				style={styles.BurgerMenu}
 				onPress={() => navigation.toggleDrawer()}
